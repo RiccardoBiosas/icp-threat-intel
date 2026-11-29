@@ -9,7 +9,9 @@ import icp_threat_intel
 from icp_threat_intel.cli.app import app
 from icp_threat_intel.core import interfaces
 
-runner = CliRunner()
+# TERM=dumb keeps the help output plain: typer forces terminal styling when GITHUB_ACTIONS
+# is set, and the ANSI codes then split option names such as ``--offline``.
+runner = CliRunner(env={"TERM": "dumb"})
 
 STAGE_PROTOCOLS = (
     "Collector",
